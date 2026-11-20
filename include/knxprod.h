@@ -16,7 +16,7 @@
 #define ETS_ModuleId_BTN 5
 #define ETS_ModuleId_LOG 6
 #define MAIN_FirmwareName "TestApp"
-#define MAIN_OpenKnxId 0xAF
+#define MAIN_OpenBusId 0xAF
 #define MAIN_ApplicationNumber 255
 #define MAIN_ApplicationVersion 7
 #define MAIN_FirmwareRevision 0

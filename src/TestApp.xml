@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <?xml-model href="../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/OpenKNX/OpenKNXproducer">
+<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/RealOpenBUS/OpenBUS-Producer">
   <op:config name="%NET_ServiceHTTP%" value="1" />
   <op:config name="%NET_ServiceNTP%" value="1" />
   <op:config name="%NET_ServiceMQTT%" value="1" />
@@ -15,7 +15,7 @@
   <op:config name="%DMY_NumChannelsDefault%" value="5" />
 
   <op:ETS
-    OpenKnxId="0xAF"
+    OpenBusId="0xAF"
     ApplicationNumber="255"
     ApplicationVersion="0.7.0"
     ReplacesVersions="6 5 4 3 2 1 0"

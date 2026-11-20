@@ -2,9 +2,9 @@
 	"version": "2.0.0",
 	"tasks": [
         {
-            "label": "OpenKNXproducer",
+            "label": "OpenBUS-Producer",
             "type": "shell",
-            "command": "~/bin/OpenKNXproducer.exe",
+            "command": "~/bin/OpenBUS-Producer.exe",
             "args": [
                 "create",
                 "--Debug",

@@ -39,7 +39,7 @@ void DummyModule::setupChannels()
 void DummyModule::setupCustomFlash()
 {
     logDebugP("initialize dummy flash");
-    OpenKNX::Flash::Driver _dummyStorage;
+    OpenBUS::Flash::Driver _dummyStorage;
 #ifdef ARDUINO_ARCH_ESP32
     _dummyStorage.init("dummy");
 #else
@@ -82,11 +82,11 @@ void DummyModule::loop(bool configured)
         do
             _channels[_currentChannel]->loop();
 
-        while (openknx.freeLoopIterate(ParamDMY_VisibleChannels, _currentChannel, processed));
+        while (openbus.freeLoopIterate(ParamDMY_VisibleChannels, _currentChannel, processed));
     }
 }
 
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
 
 void DummyModule::setup1(bool configured)
 {
@@ -112,7 +112,7 @@ void DummyModule::processInputKo(GroupObject& ko)
 
 void DummyModule::showHelp()
 {
-    openknx.console.printHelpLine("dummy", "Print a dummy text");
+    openbus.console.printHelpLine("dummy", "Print a dummy text");
 }
 
 bool DummyModule::processCommand(const std::string cmd, bool diagnoseKo)
@@ -136,14 +136,14 @@ bool DummyModule::processCommand(const std::string cmd, bool diagnoseKo)
 }
 
 #ifdef ARDUINO_ARCH_RP2040
-    #ifndef OPENKNX_USB_EXCHANGE_IGNORE
+    #ifndef OPENBUS_USB_EXCHANGE_IGNORE
 void DummyModule::registerUsbExchangeCallbacks()
 {
     // Sample
-    openknxUsbExchangeModule.onLoad("Dummy.txt", [](UsbExchangeFile* file) -> void {
+    openbusUsbExchangeModule.onLoad("Dummy.txt", [](UsbExchangeFile* file) -> void {
         file->write("Demo");
     });
-    openknxUsbExchangeModule.onEject("Dummy.txt", [](UsbExchangeFile* file) -> bool {
+    openbusUsbExchangeModule.onEject("Dummy.txt", [](UsbExchangeFile* file) -> bool {
         // File is required
         if (file == nullptr)
         {
@@ -156,4 +156,4 @@ void DummyModule::registerUsbExchangeCallbacks()
     #endif
 #endif
 
-DummyModule openknxDummyModule;
+DummyModule openbusDummyModule;

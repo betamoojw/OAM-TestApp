@@ -1,7 +1,7 @@
 #pragma once
-#include "OpenKNX.h"
+#include "OpenBUS.h"
 
-class DummyChannel : public OpenKNX::Channel
+class DummyChannel : public OpenBUS::Channel
 {
   private:
 

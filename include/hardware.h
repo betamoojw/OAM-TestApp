@@ -2,10 +2,10 @@
 #include "HardwareConfig.h"
 
 #ifdef ARDUINO_ARCH_RP2040
-//     #include "OpenKNXHardware.h"
+//     #include "OpenBUSHardware.h"
 
 //     #ifdef BOARD_MASIFI_SENSOR_BREAKOUT
-//         // #define OPENKNX_RECOVERY_ON LOW
+//         // #define OPENBUS_RECOVERY_ON LOW
 //         #define PROG_LED_PIN 1
 //         #define PROG_LED_PIN_ACTIVE_ON HIGH
 //         #define INFO_LED_PIN 3
@@ -37,7 +37,7 @@
 //         #define INFO_LED_PIN A5
 //         #define INFO_LED_PIN_ACTIVE_ON HIGH
 //         #define HARDWARE_NAME "KONNEKTING-MI"
-//         #define OPENKNX_NO_BOOT_PULSATING 1
+//         #define OPENBUS_NO_BOOT_PULSATING 1
 //     #endif
     #ifdef DEVICE_WEMOS_MINI_D1
         #define PROG_LED_PIN 3
