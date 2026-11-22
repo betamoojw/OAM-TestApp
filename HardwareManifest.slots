@@ -1,0 +1,18 @@
+# Board slots of the GPIO role parameters (Build-HardwareProfile.ps1). Commit this file.
+# Never edit or reuse a number: it is part of the ETS parameter ID of every GPIO role.
+0x1F00 = 0
+0x2600 = 1
+# Bit order of the device query (firmware in the field reads by position): a name keeps its bit, new names are appended; never remove a line.
+cap 0 = ThirdParty
+cap 1 = Tp
+cap 2 = Lan
+cap 3 = Wifi
+cap 4 = Display
+cap 5 = Rtc
+cap 6 = SdCard
+cap 7 = Buzzer
+val 0 = BinaryInputs
+val 1 = StatusLeds
+val 2 = FlashMB
+# ETS content per product XML: ets "<file>" <ApplicationVersion> <fingerprint>; kept until the version changes
+ets "TestApp.xml" 0.8.0 F820C01D79BCEE49

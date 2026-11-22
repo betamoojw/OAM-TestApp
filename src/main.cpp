@@ -2,6 +2,7 @@
 #include "HardwareConfig.h"
 #include "Logic.h"
 #include "OpenBUS.h"
+#include "HardwareConfig/Helpers/HardwareProfileModule.h"
 // #include "VirtualButtonModule.h"
 // #include <async_http_client.h>
 
@@ -54,6 +55,7 @@ void setup()
 #endif
     openbus.addModule(9, openbusFileTransferModule);
 
+    openbus.addModule(10, openbusHardwareProfileModule); // device query and check of the hardware selected in ETS
     openbus.setup();
 #ifdef FUNC1_BUTTON_PIN
     openbus.func1Button.onShortClick([]() -> void {
