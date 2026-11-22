@@ -3,5 +3,6 @@ $settings = lib/OGM-Common/scripts/build/OpenBUS-Build-Settings.ps1 $args[0] "Du
 
 $settings.sourceName="DummyModule"  
 $settings.targetName="DummyModule"
+$settings.releaseName = "TestApp" # the product XML is src/TestApp.xml
 
 Return $settings
