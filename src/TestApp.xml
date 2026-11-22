@@ -20,8 +20,8 @@
   <op:ETS
     OpenBusId="0xAF"
     ApplicationNumber="255"
-    ApplicationVersion="0.7.0"
-    ReplacesVersions="6 5 4 3 2 1 0"
+    ApplicationVersion="0.8.0"
+    ReplacesVersions="0.7 6 5 4 3 2 1 0"
     ApplicationRevision="0"
     ProductName="TestApp"
     BusCurrent="10"
@@ -32,17 +32,17 @@
 
   <op:define prefix="BASE" ModuleType="10"
     share="../lib/OGM-Common/src/Common.share.xml" >
-    <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="1.5" />
+    <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="2.0" />
   </op:define>
 
   <op:define prefix="NET" ModuleType="11"
     share="../lib/OFM-Network/src/Network.share.xml">
-    <op:verify File="../lib/OFM-Network/library.json" ModuleVersion="0.5" /> 
+    <op:verify File="../lib/OFM-Network/library.json" ModuleVersion="0.9" /> 
   </op:define>
 
   <op:define prefix="UCT" ModuleType="19"
       share="../lib/OFM-ConfigTransfer/src/ConfigTransfer.share.xml">
-      <op:verify File="../lib/OFM-ConfigTransfer/library.json" ModuleVersion="0.4" />
+      <op:verify File="../lib/OFM-ConfigTransfer/library.json" ModuleVersion="0.6" />
   </op:define>
 
   <op:define prefix="DMY" ModuleType="12"
@@ -54,19 +54,42 @@
     share="../lib/OFM-VirtualButton/src/VirtualButton.share.xml"
     template="../lib/OFM-VirtualButton/src/VirtualButton.templ.xml"
     NumChannels="20" KoOffset="100">
-    <op:verify File="../lib/OFM-VirtualButton/library.json" ModuleVersion="0.5" /> 
+    <op:verify File="../lib/OFM-VirtualButton/library.json" ModuleVersion="0.7" /> 
   </op:define>
 
   <op:define prefix="LOG" ModuleType="10"
     share="../lib/OFM-LogicModule/src/Logikmodul.share.xml"
     template="../lib/OFM-LogicModule/src/Logikmodul.templ.xml"
     NumChannels="20" KoOffset="340">
-    <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="3.7" /> 
+    <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="4.5" /> 
   </op:define>
   <!-- Hardware profile (generated from HardwareManifest.xml): device selection (stores the DEVICE_HW_ID), device query,
        device card. Last define: its memory follows all other modules. -->
   <op:define prefix="HWP" ModuleType="45" configTransferName="Gerät" share="HardwareProfile.share.xml" />
 
+  <!-- File transfer (lib/OFM-FileTransferModule): access protection for service & maintenance, shown in
+       OpenBUS > Erweitert. Last define, so its parameters follow all others and no existing memory offset moves. -->
+  <op:define prefix="FTM" ModuleType="13" share="../lib/OFM-FileTransferModule/src/FileTransfer.share.xml" />
 
-  <generate />
+
+  <!-- Same order as the default generation (one include per define), only the OpenBUS channel is rebuilt. -->
+  <generate>
+    <Dynamic>
+      <!-- OpenBUS channel rebuilt in place so the FTM ExtendedInject folds into "Erweitert" (as in OAM-IP-Router) -->
+      <Channel Id="%AID%_CH-BASE" Number="BASE" Name="BASE_Main" Text="OpenBUS" Icon="openbus" HelpContext="BASE-OpenBUS">
+        <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/ParameterBlock[@Name='Basic']" prefix="BASE" />
+        <ParameterBlock Id="%AID%_PB-nnn" Name="BASE_Extended" Text="Erweitert" Icon="format-list-text" HelpContext="BASE-OpenBUS">
+          <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/ParameterBlock[@Name='Extended']/*" IsInner="true" prefix="BASE" />
+          <op:include href="../lib/OFM-FileTransferModule/src/FileTransfer.share.xml" xpath="//Dynamic/Channel/ParameterBlock/*" IsInner="true" prefix="FTM" />
+        </ParameterBlock>
+        <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/*[not(self::ParameterBlock[@Name='Basic']) and not(self::ParameterBlock[@Name='Extended'])]" prefix="BASE" />
+      </Channel>
+      <op:include href="../lib/OFM-Network/src/Network.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="NET" />
+      <op:include href="../lib/OFM-ConfigTransfer/src/ConfigTransfer.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="UCT" />
+      <op:include href="DummyModule.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="DMY" />
+      <op:include href="../lib/OFM-VirtualButton/src/VirtualButton.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BTN" />
+      <op:include href="../lib/OFM-LogicModule/src/Logikmodul.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="LOG" />
+      <op:include href="HardwareProfile.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="HWP" />
+    </Dynamic>
+  </generate>
 </KNX>
