@@ -15,14 +15,16 @@
 #define ETS_ModuleId_DMY 4
 #define ETS_ModuleId_BTN 5
 #define ETS_ModuleId_LOG 6
-#define ETS_ModuleId_HWP 7
-#define MAIN_FirmwareName "TestApp"
+#define ETS_ModuleId_KLS 7
+#define ETS_ModuleId_HWP 8
+#define ETS_ModuleId_FTM 9
+#define MAIN_FirmwareName "TestApp KO-Link Spike"
 #define MAIN_OpenBusId 0xAF
 #define MAIN_ApplicationNumber 255
-#define MAIN_ApplicationVersion 8
+#define MAIN_ApplicationVersion 16
 #define MAIN_FirmwareRevision 0
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 6165
+#define MAIN_ParameterSize 6204
 #define MAIN_MaxKoNumber 399
 #define MAIN_OrderNumber "TESTAPP"
 #define BASE_ModuleVersion 32
@@ -108,9 +110,15 @@
 #define BASE_ModuleEnabled_LOG                   110      // 1 Bit, Bit 2
 #define     BASE_ModuleEnabled_LOGMask 0x04
 #define     BASE_ModuleEnabled_LOGShift 2
-#define BASE_ModuleEnabled_HWP                   110      // 1 Bit, Bit 1
-#define     BASE_ModuleEnabled_HWPMask 0x02
-#define     BASE_ModuleEnabled_HWPShift 1
+#define BASE_ModuleEnabled_KLS                   110      // 1 Bit, Bit 1
+#define     BASE_ModuleEnabled_KLSMask 0x02
+#define     BASE_ModuleEnabled_KLSShift 1
+#define BASE_ModuleEnabled_HWP                   110      // 1 Bit, Bit 0
+#define     BASE_ModuleEnabled_HWPMask 0x01
+#define     BASE_ModuleEnabled_HWPShift 0
+#define BASE_ModuleEnabled_FTM                   111      // 1 Bit, Bit 7
+#define     BASE_ModuleEnabled_FTMMask 0x80
+#define     BASE_ModuleEnabled_FTMShift 7
 
 // Zeitbasis
 #define ParamBASE_StartupDelayBase                    ((knx.paramByte(BASE_StartupDelayBase) & BASE_StartupDelayBaseMask) >> BASE_StartupDelayBaseShift)
@@ -177,8 +185,12 @@
 #define ParamBASE_ModuleEnabled_BTN                   ((bool)(knx.paramByte(BASE_ModuleEnabled_BTN) & BASE_ModuleEnabled_BTNMask))
 // LOG
 #define ParamBASE_ModuleEnabled_LOG                   ((bool)(knx.paramByte(BASE_ModuleEnabled_LOG) & BASE_ModuleEnabled_LOGMask))
+// KLS
+#define ParamBASE_ModuleEnabled_KLS                   ((bool)(knx.paramByte(BASE_ModuleEnabled_KLS) & BASE_ModuleEnabled_KLSMask))
 // HWP
 #define ParamBASE_ModuleEnabled_HWP                   ((bool)(knx.paramByte(BASE_ModuleEnabled_HWP) & BASE_ModuleEnabled_HWPMask))
+// FTM
+#define ParamBASE_ModuleEnabled_FTM                   ((bool)(knx.paramByte(BASE_ModuleEnabled_FTM) & BASE_ModuleEnabled_FTMMask))
 
 #define BASE_KoHeartbeat 1
 #define BASE_KoTime 2
@@ -3270,10 +3282,61 @@
 // Ausgang
 #define KoLOG_KOfO                                (knx.getGroupObject(LOG_KoCalcNumber(LOG_KoKOfO)))
 
-#define HWP_HardwareSelect                      6163      // 16 Bits, Bit 15-0
+#define KLS_S1Src                               6163      // uint16_t
+#define KLS_S1Dst                               6165      // uint16_t
+#define KLS_S1Mode                              6167      // 8 Bits, Bit 7-0
+#define KLS_S2Src                               6168      // uint16_t
+#define KLS_S2Dst                               6170      // uint16_t
+#define KLS_S2Mode                              6172      // 8 Bits, Bit 7-0
+#define KLS_S3Src                               6173      // uint16_t
+#define KLS_S3Dst                               6175      // uint16_t
+#define KLS_S3Mode                              6177      // 8 Bits, Bit 7-0
+#define KLS_S4Src                               6178      // uint16_t
+#define KLS_S4Dst                               6180      // uint16_t
+#define KLS_S4Mode                              6182      // 8 Bits, Bit 7-0
+
+// Quelle KO
+#define ParamKLS_S1Src                               (knx.paramWord(KLS_S1Src))
+// Ziel KO
+#define ParamKLS_S1Dst                               (knx.paramWord(KLS_S1Dst))
+// Modus
+#define ParamKLS_S1Mode                              (knx.paramByte(KLS_S1Mode))
+// Quelle KO
+#define ParamKLS_S2Src                               (knx.paramWord(KLS_S2Src))
+// Ziel KO
+#define ParamKLS_S2Dst                               (knx.paramWord(KLS_S2Dst))
+// Modus
+#define ParamKLS_S2Mode                              (knx.paramByte(KLS_S2Mode))
+// Quelle KO
+#define ParamKLS_S3Src                               (knx.paramWord(KLS_S3Src))
+// Ziel KO
+#define ParamKLS_S3Dst                               (knx.paramWord(KLS_S3Dst))
+// Modus
+#define ParamKLS_S3Mode                              (knx.paramByte(KLS_S3Mode))
+// Quelle KO
+#define ParamKLS_S4Src                               (knx.paramWord(KLS_S4Src))
+// Ziel KO
+#define ParamKLS_S4Dst                               (knx.paramWord(KLS_S4Dst))
+// Modus
+#define ParamKLS_S4Mode                              (knx.paramByte(KLS_S4Mode))
+
+#define HWP_HardwareSelect                      6183      // 16 Bits, Bit 15-0
 
 // Gerätetyp
 #define ParamHWP_HardwareSelect                      (knx.paramWord(HWP_HardwareSelect))
+
+#define FTM_Security                            6185      // 8 Bits, Bit 7-0
+#define FTM_Password                            6186      // char*, 16 Byte
+#define     FTM_PasswordLength 16
+#define FTM_AuthTimeout                         6202      // uint16_t
+
+// Zugriff
+#define ParamFTM_Security                            (knx.paramByte(FTM_Security))
+// Passwort
+#define ParamFTM_Password                            (knx.paramData(FTM_Password))
+#define ParamFTM_PasswordStr                         (knx.paramString(FTM_Password, FTM_PasswordLength))
+// Abmeldung bei Leerlauf
+#define ParamFTM_AuthTimeout                         (knx.paramWord(FTM_AuthTimeout))
 
 
 // enumeration types
